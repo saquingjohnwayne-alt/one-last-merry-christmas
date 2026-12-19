@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f4bfd3">
+    <meta name="description" content="One Last Merry Christmas">
+
+    <title>One Last Merry Christmas</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     CHRISTMAS OPENING
+========================================================= -->
+
+<section id="opening" class="opening-screen">
+
+    <div class="christmas-snow" aria-hidden="true"></div>
+
+    <div class="christmas-lights" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="christmas-stars" aria-hidden="true">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+    </div>
+
+    <div class="floating-decoration flower" aria-hidden="true">🌸</div>
+    <div class="floating-decoration teddy" aria-hidden="true">🧸</div>
+    <div class="floating-decoration heart" aria-hidden="true">♡</div>
+    <div class="floating-decoration sparkle" aria-hidden="true">✦</div>
+    <div class="floating-decoration petal" aria-hidden="true">🌷</div>
+
+    <div class="cute-decoration candy-cane" aria-hidden="true">🍬</div>
+    <div class="cute-decoration gift-left" aria-hidden="true">🎁</div>
+    <div class="cute-decoration gift-right" aria-hidden="true">🎁</div>
+    <div class="cute-decoration christmas-tree" aria-hidden="true">🎄</div>
+    <div class="cute-decoration snowman" aria-hidden="true">⛄</div>
+
+    <div class="opening-content">
+
+        <div class="christmas-label">
+            <span>♡</span>
+            A little Christmas letter
+            <span>♡</span>
+        </div>
+
+        <p class="opening-small">
+            A Christmas letter I wanted to give you
+        </p>
+
+        <h1>
+            One Last Merry Christmas
+        </h1>
+
+        <p class="opening-subtitle">
+            One last gift, one last wish, one last goodbye.
+        </p>
+
+        <div
+            id="envelope"
+            class="envelope"
+            role="button"
+            tabindex="0"
+            aria-label="Open the Christmas letter"
+        >
+
+            <div class="envelope-glow"></div>
+
+            <div class="envelope-back"></div>
+
+            <div class="letter-inside">
+                <span class="letter-label">
+                    A letter for
+                </span>
+
+                <strong>
+                    Mischie
+                </strong>
+
+                <span class="letter-hint">
+                    With love, from Wayne ♡
+                </span>
+            </div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="wax-seal" role="presentation">
+                <div class="seal-shine"></div>
+
+                <div class="seal-crown">
+                    ♔
+                </div>
+
+                <div class="seal-monogram">
+                    JW
+                </div>
+
+                <div class="seal-flower">
+                    ❀
+                </div>
+            </div>
+
+        </div>
+
+        <p class="open-hint">
+            <span>✦</span>
+            Tap the seal to open
+            <span>✦</span>
+        </p>
+
+    </div>
+
+    <div
+        id="fireworks"
+        class="fireworks"
+        aria-hidden="true"
+    ></div>
+
+</section>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main id="main-content" class="hidden">
+
+
+<!-- =========================================================
+     LETTER
+========================================================= -->
+
+<section class="letter-section">
+
+    <div class="paper">
+
+        <div class="paper-decoration top-left">
+            ✿
+        </div>
+
+        <div class="paper-decoration top-right">
+            ❀
+        </div>
+
+        <div class="paper-decoration bottom-left">
+            🌸
+        </div>
+
+        <div class="paper-decoration bottom-right">
+            ✦
+        </div>
+
+
+        <div class="letter-heading">
+
+            <p>
+                A letter I should have written long ago
+            </p>
+
+            <h2>
+                Dear Mischie,
+            </h2>
+
+        </div>
+
+
+        <!-- =================================================
+             ROSE COUNTER
+        ================================================== -->
+
+        <div class="rose-tracker">
+
+            <div class="rose-tracker-label">
+                <span>🌹</span>
+                <span>A little treasure hunt</span>
+                <span>🌹</span>
+            </div>
+
+            <div class="rose-tracker-title">
+                12 Roses Hidden in This Letter
+            </div>
+
+            <p class="rose-tracker-description">
+                Some roses are waiting between the words.
+                Find them as you read.
+            </p>
+
+            <div class="rose-progress">
+
+                <div class="progress-track">
+                    <div
+                        id="rose-progress-bar"
+                        class="progress-bar"
+                    ></div>
+                </div>
+
+                <span id="rose-count">
+                    0 / 12 Roses Found
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             LETTER GENERATED BY JAVASCRIPT
+        ================================================== -->
+
+        <div
+            id="letter-text"
+            class="letter-text"
+        ></div>
+
+
+        <!-- =================================================
+             COMPLETED ROSE BOUQUET
+        ================================================== -->
+
+        <div
+    id="rose-bouquet"
+    class="rose-bouquet hidden"
+>
+
+    <div class="bouquet-glow"></div>
+
+    <!-- HIDDEN MEMORY DRAWING -->
+    <div class="hidden-memory">
+        <div class="hidden-memory-frame">
+
+            <img
+                src="assets/photos/hidden-memory.jpg"
+                alt="A drawing of us"
+                class="hidden-memory-image"
+            >
+
+        </div>
+    </div>
+
+    <div class="bouquet-message">
+
+        <span class="bouquet-small">
+            You found them all
+        </span>
+
+        <h4>
+            Twelve roses,
+            <br>
+            finally together. 🌹
+        </h4>
+
+        <p>
+            And this was the little memory
+            I wanted you to find after all of them.
+        </p>
+
+    </div>
+            <button
+                id="garden-button"
+                class="magic-button"
+                type="button"
+            >
+                Continue
+                <span>🌸</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     MEMORY GARDEN
+========================================================= -->
+
+<section
+    class="memory-garden"
+    id="memoryGarden"
+>
+
+    <div class="garden-heading">
+
+        <span>
+            after all these pages
+        </span>
+
+        <h2>
+            Our Little Garden
+        </h2>
+
+        <p>
+            Some memories don't need a perfect ending.
+            Sometimes, they just deserve a place to stay.
+        </p>
+
+    </div>
+
+
+    <div class="bouquet">
+
+        <img
+            src="assets/flowers/bouquet.png"
+            alt="A bouquet of flowers"
+            class="bouquet-image"
+            onerror="
+                this.style.display='none';
+                this.nextElementSibling.style.display='flex';
+            "
+        >
+
+        <div class="bouquet-placeholder">
+
+            🌷 🌸 🌹 🌺 🌷
+
+            <br><br>
+
+            A bouquet waiting for its flowers...
+
+            <br>
+
+            <small>
+                Replace this with your bouquet image.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         FILM STRIP #1
+    ================================================== -->
+
+    <div class="film-strip">
+
+        <div class="film-frames">
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-01.jpg"
+                    alt="Memory 1"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 01
+                </div>
+
+            </div>
+
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-02.jpg"
+                    alt="Memory 2"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 02
+                </div>
+
+            </div>
+
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-03.jpg"
+                    alt="Memory 3"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 03
+                </div>
+
+            </div>
+
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-04.jpg"
+                    alt="Memory 4"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 04
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         FILM STRIP #2
+    ================================================== -->
+
+    <div class="film-strip film-strip-second">
+
+        <div class="film-frames">
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-05.jpg"
+                    alt="Memory 5"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 05
+                </div>
+
+            </div>
+
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-06.jpg"
+                    alt="Memory 6"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 06
+                </div>
+
+            </div>
+
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-07.jpg"
+                    alt="Memory 7"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 07
+                </div>
+
+            </div>
+
+
+            <div class="film-frame">
+
+                <img
+                    src="assets/photos/memory-08.jpg"
+                    alt="Memory 8"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    "
+                >
+
+                <div class="photo-placeholder">
+                    Memory 08
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="garden-continue-wrapper">
+
+        <p class="garden-note">
+            And maybe this is where our little memories
+            can rest for a while.
+        </p>
+
+        <button
+            class="next-button"
+            id="gardenContinue"
+            type="button"
+        >
+
+            <span>
+                Continue
+            </span>
+
+            <span class="bloom">
+
+                <span class="bloom-flower">🌸</span>
+                <span class="bloom-flower">🌸</span>
+                <span class="bloom-flower">🌸</span>
+                <span class="bloom-flower">🌸</span>
+                <span class="bloom-flower">🌸</span>
+                <span class="bloom-flower">🌸</span>
+
+            </span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     VOICE NOTE
+========================================================= -->
+
+<section
+    id="voice-section"
+    class="voice-section hidden"
+>
+
+    <div class="voice-card">
+
+        <div class="voice-microphone">
+            🎙️
+        </div>
+
+        <span class="tiny-label">
+            One last little thing
+        </span>
+
+        <h2>
+            A voice note for you
+        </h2>
+
+        <p class="voice-description">
+            There's something I wanted you to hear.
+        </p>
+
+        <audio
+            id="voice-audio"
+            src="assets/audio/voice-placeholder.mp3"
+            preload="metadata"
+        ></audio>
+
+        <button
+            id="voice-player"
+            class="voice-player"
+            type="button"
+        >
+
+            <span
+                id="play-icon"
+                class="play-icon"
+            >
+                ▶
+            </span>
+
+            <span class="voice-wave">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+
+            <span
+                id="voice-time"
+                class="voice-time"
+            >
+                0:00
+            </span>
+
+        </button>
+
+        <p class="placeholder-note">
+            audio placeholder — I'll put the actual recording here later ♡
+        </p>
+
+        <button
+            id="goodbye-button"
+            class="magic-button"
+            type="button"
+        >
+            One last page
+            <span>♡</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GOODBYE
+========================================================= -->
+
+<section
+    id="goodbye-section"
+    class="goodbye-section hidden"
+>
+
+    <div class="goodbye-stars">
+        ✦ · ˚ ✧ · ♡ · ✧ ˚ · ✦
+    </div>
+
+    <div class="goodbye-card">
+
+        <span class="tiny-label">
+            The last page
+        </span>
+
+        <h2>
+            Before I really say goodbye...
+        </h2>
+
+        <p>
+            I hope you're doing okay.
+            I hope life has been kind to you.
+        </p>
+
+        <p>
+            Whatever path you're taking now,
+            I hope it brings you somewhere
+            you're genuinely happy.
+        </p>
+
+        <p>
+            Thank you for being part of a chapter
+            of my life that I'll probably remember
+            for a very long time.
+        </p>
+
+        <p>
+            And if our paths ever cross again someday,
+            maybe I'll finally have the courage
+            to say hello.
+        </p>
+
+        <div class="final-signature">
+            — Wayne
+        </div>
+
+        <div class="final-subtitle">
+            the sleepyhead idiot who doesn't know
+            how to love
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
