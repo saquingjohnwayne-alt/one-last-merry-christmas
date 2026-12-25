@@ -9,13 +9,29 @@ document.addEventListener("DOMContentLoaded", () => {
        ELEMENTS
        ===================================================== */
 
-    const opening = document.getElementById("opening");
-    const openLetter = document.getElementById("envelope");
-    const fireworks = document.getElementById("fireworks");
-    const mainContent = document.getElementById("main-content");
-    const letterText = document.getElementById("letter-text");
+    const opening =
+        document.getElementById("opening");
 
-    const roseCount = document.getElementById("rose-count");
+    const openLetter =
+        document.getElementById("envelope");
+
+    const fireworks =
+        document.getElementById("fireworks");
+
+    const mainContent =
+        document.getElementById("main-content");
+
+    const letterText =
+        document.getElementById("letter-text");
+
+
+    /* =====================================================
+       ROSES
+       ===================================================== */
+
+    const roseCount =
+        document.getElementById("rose-count");
+
     const roseProgressBar =
         document.getElementById("rose-progress-bar");
 
@@ -28,32 +44,293 @@ document.addEventListener("DOMContentLoaded", () => {
     const gardenButton =
         document.getElementById("garden-button");
 
-    const gardenContinue =
-        document.getElementById("gardenContinue");
+
+    /* =====================================================
+       MEMORY GARDEN
+       ===================================================== */
 
     const memoryGarden =
         document.getElementById("memoryGarden");
 
-    const voiceSection =
-        document.getElementById("voice-section");
+    const gardenContinue =
+        document.getElementById("gardenContinue");
 
-    const voicePlayer =
-        document.getElementById("voice-player");
 
-    const voiceAudio =
-        document.getElementById("voice-audio");
+    /* =========================================================
+   VOICE PLAYER — 7 RECORDINGS
+========================================================= */
 
-    const playIcon =
-        document.getElementById("play-icon");
+const voiceSection =
+    document.getElementById("voice-section");
 
-    const voiceTime =
-        document.getElementById("voice-time");
+const voicePlayer =
+    document.getElementById("voice-player");
+
+const voiceAudio =
+    document.getElementById("voice-audio");
+
+const playIcon =
+    document.getElementById("play-icon");
+
+const voicePlayButton =
+    document.getElementById("voice-play-button");
+
+const voicePrevious =
+    document.getElementById("voice-previous");
+
+const voiceNext =
+    document.getElementById("voice-next");
+
+const voiceNumber =
+    document.getElementById("voice-number");
+
+const voiceTitle =
+    document.getElementById("voice-title");
+
+const voiceDescription =
+    document.getElementById("voice-description");
+
+const voiceTime =
+    document.getElementById("voice-time");
+
+const voiceDuration =
+    document.getElementById("voice-duration");
+
+const voiceProgressTrack =
+    document.getElementById("voice-progress-track");
+
+const voiceProgressBar =
+    document.getElementById("voice-progress-bar");
+
+const voiceStatus =
+    document.getElementById("voice-status");
+
+    /* =========================================================
+   RECORDING LIST
+========================================================= */
+
+const voiceRecordings = [
+
+    {
+        file: "assets/audio/recording1.mp3",
+        title: "Recording 1",
+        description: "A little something I wanted you to hear."
+    },
+
+    {
+        file: "assets/audio/recording2.mp3",
+        title: "Recording 2",
+        description: "Another little part of this Christmas."
+    },
+
+    {
+        file: "assets/audio/recording3.mp3",
+        title: "Recording 3",
+        description: "Take your time listening to this one."
+    },
+
+    {
+        file: "assets/audio/recording4.mp3",
+        title: "Recording 4",
+        description: "Just something I wanted to say."
+    },
+
+    {
+        file: "assets/audio/recording5.mp3",
+        title: "Recording 5",
+        description: "One more little memory."
+    },
+
+    {
+        file: "assets/audio/recording6.mp3",
+        title: "Recording 6",
+        description: "Almost at the end."
+    },
+
+    {
+        file: "assets/audio/recording7.mp3",
+        title: "Recording 7",
+        description: "The last little voice note."
+    }
+
+];
+
+
+let currentVoiceIndex = 0;
+
+
+    /* =====================================================
+       GOODBYE
+       ===================================================== */
 
     const goodbyeButton =
         document.getElementById("goodbye-button");
 
     const goodbyeSection =
         document.getElementById("goodbye-section");
+
+        /* =====================================================
+   GOODBYE → RETURN LETTER TO ENVELOPE
+===================================================== */
+
+const returnToEnvelope =
+    document.getElementById("return-to-envelope");
+
+
+if (returnToEnvelope) {
+
+    returnToEnvelope.addEventListener(
+        "click",
+        () => {
+
+            if (returnToEnvelope.classList.contains("returning")) {
+                return;
+            }
+
+
+            returnToEnvelope.classList.add(
+                "returning"
+            );
+
+
+            /*
+             * Create the little paper that will
+             * fly back into the envelope.
+             */
+
+            const returningPaper =
+                document.createElement("div");
+
+            returningPaper.className =
+                "returning-paper";
+
+
+            returningPaper.innerHTML = `
+                <div class="returning-paper-content">
+
+                    <span>
+                        One Last Merry Christmas
+                    </span>
+
+                    <strong>
+                        Until next time... ♡
+                    </strong>
+
+                </div>
+            `;
+
+
+            document.body.appendChild(
+                returningPaper
+            );
+
+
+            /*
+             * Bring the opening screen back
+             * underneath the returning paper.
+             */
+
+            if (opening) {
+
+                opening.classList.remove(
+                    "hidden"
+                );
+
+                opening.classList.add(
+                    "return-mode"
+                );
+            }
+
+
+            /*
+             * Give the browser one frame to
+             * display the paper before moving it.
+             */
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    const envelope =
+                        document.getElementById(
+                            "envelope"
+                        );
+
+
+                    if (!envelope) {
+                        return;
+                    }
+
+
+                    const envelopeRect =
+                        envelope.getBoundingClientRect();
+
+
+                    const envelopeCenterX =
+                        envelopeRect.left +
+                        (envelopeRect.width / 2);
+
+
+                    const envelopeCenterY =
+                        envelopeRect.top +
+                        (envelopeRect.height / 2);
+
+
+                    returningPaper.style.left =
+                        `${envelopeCenterX}px`;
+
+                    returningPaper.style.top =
+                        `${envelopeCenterY}px`;
+
+
+                    returningPaper.style.width =
+                        `${Math.min(
+                            envelopeRect.width * 0.55,
+                            180
+                        )}px`;
+
+                    returningPaper.style.height =
+                        `${Math.min(
+                            envelopeRect.height * 0.55,
+                            110
+                        )}px`;
+
+
+                    returningPaper.style.transform =
+                        "translate(-50%, -50%) rotate(8deg) scale(0.35)";
+
+
+                    returningPaper.style.opacity =
+                        "0.2";
+
+                });
+
+            });
+
+
+            /*
+             * After the paper reaches the envelope,
+             * restart the whole experience.
+             */
+
+            setTimeout(
+                () => {
+
+                    window.location.reload();
+
+                },
+                1900
+            );
+
+        }
+    );
+
+}
+
+
+    /* =====================================================
+       CHRISTMAS WISH
+       ===================================================== */
 
     const wishSection =
         document.getElementById("wish-section");
@@ -71,7 +348,18 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("wish-continue");
 
     const wishCharacterCount =
-        document.getElementById("wish-character-count");
+        document.getElementById(
+            "wish-character-count"
+        );
+
+    const wishShare =
+        document.getElementById("wish-share");
+
+    const wishCardText =
+        document.getElementById("wish-card-text");
+
+    const wishCardCapture =
+        document.getElementById("wish-card-capture");
 
 
     /* =====================================================
@@ -79,6 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================================== */
 
     const letter = [
+
         {
             type: "paragraph",
             text: `Dear Mischie,`
@@ -305,6 +594,46 @@ How can I move on to you, when every path I take leads me back to you
 
         {
             type: "paragraph",
+            text: `Uhmmmm, is it weird if I say that I miss you? I don't know why I feel like this, but yeah I'm feeling this way because you're too cute that hugging you tightly was one of my dreams back then, but was afraid to do it. It might make us awkward to each other ehehe.`
+        },
+
+        {
+            type: "paragraph",
+            text: `What do you think of me when you're with me? I was hiding my true self from you when I was with you back then, I was really really afraid and overthinking all the time and questioning myself, what if I show my real self to you? Do you think you'll accept me? Who knows, it's all too late now.`
+        },
+
+        {
+            type: "paragraph",
+            text: `About the real me, I'm always saying cursing bad words, lazy motherfucker, a sleepy idiot, poor, not so genius, etc. That's the real me that I've been afraid to show you. It's always a weakness of mine that it became a habit of wearing a "mask" just to make myself look presentable and handsome??? Outside.`
+        },
+
+        {
+            type: "paragraph",
+            text: `Why did I do this? Or rather, why did I appear to you? Or suddenly show up out of nowhere and at this time and day? I honestly want to confront you back then but just don't know what to say, or what to talk about, or what to answer to all your questions, or whatever it is, I just don't know, but my heart tells me that this is the right time and my brain agreed with it, so here I am now making this long message.`
+        },
+
+        {
+            type: "paragraph",
+            text: `To be honest, this is my first time sending someone a really really really long message because it's YOU I'm sending it to, you're just different to other girls in this generation, or is it just me?`
+        },
+
+        {
+            type: "paragraph",
+            text: `Your presence always terrifies me, one wrong move of mine and I might ask for your apology a hundred times.`
+        },
+
+        {
+            type: "paragraph",
+            text: `mga pinagagawa ko. Alam ko hindi na pwede maging "Tayo" ulit kasi may chance na masaktan kita ulit. Pero kung may small glimmer of hope na sinasabi na maging Tayo ulit, kukunin ko yung chance na iyon para mapakita ko sayo kung gaano kita kamahal. (Ayoko naaaa!!!, ang cringe ng mga pinagsasabi ko) pero fr fr yan ah.`
+        },
+
+        {
+            type: "paragraph",
+            text: `Pero sa ngayon, I'll focus on my studies because I want my group to be one of the best systems this year, I'm not expecting so much but yeah sana palarin. And you also focus on your own too. Imma stop being a lover boy for now and seek peace for the better of the country (de jk). Wala na talaga akong masabi kundi. Merry Christmas to you! I hope you have a great Christmas this year andd also happy new year!!! (Currently I'm in my province, and also the time where our second reunion is happening, just like before).`
+        },
+
+        {
+            type: "paragraph",
             text: `Eto last....`
         },
 
@@ -406,7 +735,7 @@ How can I move on to you, when every path I take leads me back to you
 
 
     /* =====================================================
-       CREATE ROSE BUTTON
+       CREATE SCATTERED ROSE
        ===================================================== */
 
     function createScatteredRose(rose) {
@@ -456,10 +785,12 @@ How can I move on to you, when every path I take leads me back to you
         button.addEventListener(
             "click",
             () => {
+
                 collectScatteredRose(
                     rose,
                     button
                 );
+
             }
         );
 
@@ -479,6 +810,7 @@ How can I move on to you, when every path I take leads me back to you
                         button
                     );
                 }
+
             }
         );
 
@@ -489,7 +821,7 @@ How can I move on to you, when every path I take leads me back to you
 
 
     /* =====================================================
-       BUILD LETTER + SCATTER ROSES
+       BUILD LETTER
        ===================================================== */
 
     function buildLetter() {
@@ -578,6 +910,7 @@ How can I move on to you, when every path I take leads me back to you
 
             roseCount.textContent =
                 `${rosesFound} / ${TOTAL_ROSES} Roses Found`;
+
         }
 
         if (roseProgressBar) {
@@ -607,7 +940,9 @@ How can I move on to you, when every path I take leads me back to you
 
             setTimeout(
                 () => {
+
                     completeRoseCollection();
+
                 },
                 900
             );
@@ -781,6 +1116,7 @@ How can I move on to you, when every path I take leads me back to you
                 messageElement.classList.add(
                     "show"
                 );
+
             }
         );
 
@@ -986,7 +1322,9 @@ How can I move on to you, when every path I take leads me back to you
                         ) {
 
                             const spark =
-                                document.createElement("span");
+                                document.createElement(
+                                    "span"
+                                );
 
                             spark.className =
                                 "firework";
@@ -1044,7 +1382,9 @@ How can I move on to you, when every path I take leads me back to you
 
         setTimeout(
             () => {
+
                 fireworks.innerHTML = "";
+
             },
             2800
         );
@@ -1241,7 +1581,10 @@ How can I move on to you, when every path I take leads me back to you
 
         gardenButton.addEventListener(
             "click",
-            () => {
+            (event) => {
+
+                event.preventDefault();
+                event.stopPropagation();
 
                 gardenButton.classList.add(
                     "bloom-active"
@@ -1275,7 +1618,7 @@ How can I move on to you, when every path I take leads me back to you
 
 
     /* =====================================================
-       CHRISTMAS WISH
+       WISH CHARACTER COUNT
        ===================================================== */
 
     if (
@@ -1297,6 +1640,10 @@ How can I move on to you, when every path I take leads me back to you
     }
 
 
+    /* =====================================================
+       MAKE A WISH
+       ===================================================== */
+
     if (wishSubmit) {
 
         wishSubmit.addEventListener(
@@ -1308,9 +1655,9 @@ How can I move on to you, when every path I take leads me back to you
                         ? wishInput.value.trim()
                         : "";
 
-                /*
-                 * Don't allow an empty wish.
-                 */
+                /* -----------------------------------------
+                   EMPTY WISH
+                ----------------------------------------- */
 
                 if (!wish) {
 
@@ -1337,10 +1684,10 @@ How can I move on to you, when every path I take leads me back to you
                     return;
                 }
 
-                /*
-                 * Disable submission after
-                 * the wish has been made.
-                 */
+
+                /* -----------------------------------------
+                   LOCK INPUT
+                ----------------------------------------- */
 
                 wishSubmit.disabled =
                     true;
@@ -1349,19 +1696,27 @@ How can I move on to you, when every path I take leads me back to you
                     "disabled"
                 );
 
-                /*
-                 * Disable the input.
-                 */
-
                 if (wishInput) {
 
                     wishInput.disabled =
                         true;
                 }
 
-                /*
-                 * Reveal response.
-                 */
+
+                /* -----------------------------------------
+                   PUT WISH IN SHARE CARD
+                ----------------------------------------- */
+
+                if (wishCardText) {
+
+                    wishCardText.textContent =
+                        wish;
+                }
+
+
+                /* -----------------------------------------
+                   SHOW RESPONSE
+                ----------------------------------------- */
 
                 if (wishResponse) {
 
@@ -1370,9 +1725,29 @@ How can I move on to you, when every path I take leads me back to you
                     );
                 }
 
-                /*
-                 * Reveal Continue button.
-                 */
+
+                /* -----------------------------------------
+                   SHOW SHARE BUTTON
+                ----------------------------------------- */
+
+                setTimeout(
+                    () => {
+
+                        if (wishShare) {
+
+                            wishShare.classList.remove(
+                                "hidden"
+                            );
+                        }
+
+                    },
+                    500
+                );
+
+
+                /* -----------------------------------------
+                   SHOW CONTINUE
+                ----------------------------------------- */
 
                 setTimeout(
                     () => {
@@ -1383,14 +1758,10 @@ How can I move on to you, when every path I take leads me back to you
                                 "hidden"
                             );
 
-                            wishContinue.scrollIntoView({
-                                behavior: "smooth",
-                                block: "center"
-                            });
                         }
 
                     },
-                    700
+                    900
                 );
             }
         );
@@ -1398,45 +1769,318 @@ How can I move on to you, when every path I take leads me back to you
 
 
     /* =====================================================
-       CHRISTMAS WISH → MEMORY GARDEN
+       SAVE / SHARE WISH CARD
        ===================================================== */
 
-    if (wishContinue) {
+    if (wishShare) {
 
-        wishContinue.addEventListener(
+        wishShare.addEventListener(
             "click",
-            () => {
+            async () => {
 
-                wishContinue.classList.add(
-                    "bloom-active"
-                );
+                if (!wishCardCapture) {
+                    return;
+                }
+
+                const originalText =
+                    wishShare.innerHTML;
+
+                wishShare.disabled =
+                    true;
+
+                wishShare.innerHTML =
+                    `Creating your wish card... <span>✨</span>`;
+
+
+                try {
+
+                    /* -------------------------------------
+                       CHECK HTML2CANVAS
+                    ------------------------------------- */
+
+                    if (
+                        typeof html2canvas ===
+                        "undefined"
+                    ) {
+
+                        throw new Error(
+                            "Screenshot library unavailable."
+                        );
+                    }
+
+
+                    /* -------------------------------------
+                       CREATE SCREENSHOT
+                    ------------------------------------- */
+
+                    const canvas =
+                        await html2canvas(
+                            wishCardCapture,
+                            {
+                                backgroundColor:
+                                    "#fff4f8",
+
+                                scale:
+                                    Math.min(
+                                        window.devicePixelRatio || 2,
+                                        2
+                                    ),
+
+                                useCORS:
+                                    true,
+
+                                logging:
+                                    false
+                            }
+                        );
+
+
+                    /* -------------------------------------
+                       CREATE PNG
+                    ------------------------------------- */
+
+                    const blob =
+                        await new Promise(
+                            (resolve) => {
+
+                                canvas.toBlob(
+                                    resolve,
+                                    "image/png"
+                                );
+
+                            }
+                        );
+
+
+                    if (!blob) {
+
+                        throw new Error(
+                            "Could not create image."
+                        );
+                    }
+
+
+                    const file =
+                        new File(
+                            [blob],
+                            "my-christmas-wish.png",
+                            {
+                                type:
+                                    "image/png"
+                            }
+                        );
+
+
+                    /* -------------------------------------
+                       MOBILE SHARE
+                    ------------------------------------- */
+
+                    if (
+                        navigator.share &&
+                        navigator.canShare &&
+                        navigator.canShare({
+                            files: [file]
+                        })
+                    ) {
+
+                        await navigator.share({
+
+                            title:
+                                "My Christmas Wish 🎄",
+
+                            text:
+                                "My little Christmas wish ♡",
+
+                            files: [file]
+
+                        });
+
+                        wishShare.innerHTML =
+                            `Wish Card Shared ♡ <span>🎄</span>`;
+
+                    }
+
+                    /* -------------------------------------
+                       DOWNLOAD FALLBACK
+                    ------------------------------------- */
+
+                    else {
+
+                        const url =
+                            URL.createObjectURL(
+                                blob
+                            );
+
+                        const link =
+                            document.createElement(
+                                "a"
+                            );
+
+                        link.href =
+                            url;
+
+                        link.download =
+                            "my-christmas-wish.png";
+
+                        document.body.appendChild(
+                            link
+                        );
+
+                        link.click();
+
+                        link.remove();
+
+                        URL.revokeObjectURL(
+                            url
+                        );
+
+                        wishShare.innerHTML =
+                            `Wish Card Saved ♡ <span>🎄</span>`;
+                    }
+
+                }
+
+                catch (error) {
+
+                    /* -------------------------------------
+                       USER CLOSED SHARE MENU
+                    ------------------------------------- */
+
+                    if (
+                        error &&
+                        error.name ===
+                        "AbortError"
+                    ) {
+
+                        wishShare.innerHTML =
+                            originalText;
+
+                    }
+
+                    else {
+
+                        console.error(
+                            "Wish card error:",
+                            error
+                        );
+
+                        wishShare.innerHTML =
+                            `Save Wish Card <span>💾</span>`;
+                    }
+                }
+
+
+                /* -----------------------------------------
+                   RE-ENABLE BUTTON
+                ----------------------------------------- */
 
                 setTimeout(
                     () => {
 
-                        if (memoryGarden) {
-
-                            memoryGarden.classList.remove(
-                                "hidden"
-                            );
-
-                            memoryGarden.scrollIntoView({
-                                behavior: "smooth",
-                                block: "start"
-                            });
-                        }
-
-                        wishContinue.classList.remove(
-                            "bloom-active"
-                        );
+                        wishShare.disabled =
+                            false;
 
                     },
-                    500
+                    800
                 );
             }
         );
     }
 
+
+    /* =====================================================
+   CHRISTMAS WISH → FINAL BOUQUET
+===================================================== */
+
+const finalBouquet =
+    document.getElementById("final-bouquet");
+
+const bouquetContinue =
+    document.getElementById("bouquet-continue");
+
+
+if (wishContinue) {
+
+    wishContinue.addEventListener(
+        "click",
+        () => {
+
+            wishContinue.classList.add(
+                "bloom-active"
+            );
+
+            setTimeout(
+                () => {
+
+                    if (finalBouquet) {
+
+                        finalBouquet.classList.remove(
+                            "hidden"
+                        );
+
+                        finalBouquet.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+
+                    }
+
+                    wishContinue.classList.remove(
+                        "bloom-active"
+                    );
+
+                },
+                500
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FINAL BOUQUET → MEMORY GARDEN
+===================================================== */
+
+if (bouquetContinue) {
+
+    bouquetContinue.addEventListener(
+        "click",
+        () => {
+
+            bouquetContinue.classList.add(
+                "bloom-active"
+            );
+
+            setTimeout(
+                () => {
+
+                    if (memoryGarden) {
+
+                        memoryGarden.classList.remove(
+                            "hidden"
+                        );
+
+                        memoryGarden.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+
+                    }
+
+                    bouquetContinue.classList.remove(
+                        "bloom-active"
+                    );
+
+                },
+                500
+            );
+
+        }
+    );
+
+}
 
     /* =====================================================
        MEMORY GARDEN → VOICE NOTE
@@ -1476,191 +2120,710 @@ How can I move on to you, when every path I take leads me back to you
                 );
             }
         );
-
-        gardenContinue.addEventListener(
-            "touchstart",
-            () => {
-
-                gardenContinue.classList.add(
-                    "bloom-active"
-                );
-
-                setTimeout(
-                    () => {
-
-                        gardenContinue.classList.remove(
-                            "bloom-active"
-                        );
-
-                    },
-                    1000
-                );
-
-            },
-            {
-                passive: true
-            }
-        );
     }
 
 
-    /* =====================================================
-       VOICE PLAYER
-       ===================================================== */
+    /* =========================================================
+   TIME FORMAT
+========================================================= */
+
+function formatVoiceTime(seconds) {
 
     if (
-        voicePlayer &&
-        voiceAudio
+        !Number.isFinite(seconds) ||
+        seconds < 0
     ) {
+        return "0:00";
+    }
 
-        voicePlayer.addEventListener(
-            "click",
-            () => {
+    const minutes =
+        Math.floor(seconds / 60);
 
-                if (
-                    voiceAudio.paused
-                ) {
+    const remainingSeconds =
+        Math.floor(seconds % 60)
+            .toString()
+            .padStart(2, "0");
 
-                    voiceAudio.play();
+    return `${minutes}:${remainingSeconds}`;
+}
 
-                } else {
 
-                    voiceAudio.pause();
+/* =========================================================
+   LOAD RECORDING
+========================================================= */
 
-                }
-            }
+function loadVoiceRecording(
+    index,
+    autoPlay = false
+) {
+
+    if (
+        !voiceAudio ||
+        !voiceRecordings[index]
+    ) {
+        return;
+    }
+
+    const recording =
+        voiceRecordings[index];
+
+    currentVoiceIndex = index;
+
+    voiceAudio.pause();
+
+    voiceAudio.src =
+        recording.file;
+
+    voiceAudio.load();
+
+
+    if (voiceNumber) {
+
+        voiceNumber.textContent =
+            `Recording ${index + 1} of ${voiceRecordings.length}`;
+
+    }
+
+
+    if (voiceTitle) {
+
+        voiceTitle.textContent =
+            recording.title;
+
+    }
+
+
+    if (voiceDescription) {
+
+        voiceDescription.textContent =
+            recording.description;
+
+    }
+
+
+    if (voiceTime) {
+
+        voiceTime.textContent =
+            "0:00";
+
+    }
+
+
+    if (voiceDuration) {
+
+        voiceDuration.textContent =
+            "0:00";
+
+    }
+
+
+    if (voiceProgressBar) {
+
+        voiceProgressBar.style.width =
+            "0%";
+
+    }
+
+
+    if (voiceStatus) {
+
+        voiceStatus.textContent =
+            index === voiceRecordings.length - 1
+                ? "The last recording ♡"
+                : "Tap play when you're ready ♡";
+
+    }
+
+
+    if (voicePlayButton) {
+
+        voicePlayButton.textContent =
+            "▶";
+
+    }
+
+
+    if (playIcon) {
+
+        playIcon.textContent =
+            "▶";
+
+    }
+
+
+    if (voicePlayer) {
+
+        voicePlayer.classList.remove(
+            "playing"
         );
 
-        voiceAudio.addEventListener(
-            "play",
-            () => {
+    }
+
+
+    if (autoPlay) {
+
+        voiceAudio
+            .play()
+            .catch(error => {
+
+                console.error(
+                    "Voice playback error:",
+                    error
+                );
+
+            });
+
+    }
+
+}
+
+
+/* =========================================================
+   PLAY / PAUSE
+========================================================= */
+
+async function toggleVoicePlayback() {
+
+    if (!voiceAudio) {
+        return;
+    }
+
+    try {
+
+        if (voiceAudio.paused) {
+
+            await voiceAudio.play();
+
+        } else {
+
+            voiceAudio.pause();
+
+        }
+
+    }
+    catch (error) {
+
+        console.error(
+            "Voice playback error:",
+            error
+        );
+
+        if (voiceStatus) {
+
+            voiceStatus.textContent =
+                "Audio unavailable.";
+
+        }
+
+    }
+
+}
+
+
+if (voicePlayButton) {
+
+    voicePlayButton.addEventListener(
+        "click",
+        toggleVoicePlayback
+    );
+
+}
+
+
+if (voicePlayer) {
+
+    voicePlayer.addEventListener(
+        "click",
+        event => {
+
+            if (
+                event.target.closest(
+                    "button"
+                )
+            ) {
+                return;
+            }
+
+            if (
+                event.target.closest(
+                    ".voice-progress-track"
+                )
+            ) {
+                return;
+            }
+
+            toggleVoicePlayback();
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PLAY STATE
+========================================================= */
+
+if (voiceAudio) {
+
+    voiceAudio.addEventListener(
+        "play",
+        () => {
+
+            if (voicePlayer) {
 
                 voicePlayer.classList.add(
                     "playing"
                 );
 
-                if (playIcon) {
-
-                    playIcon.textContent =
-                        "❚❚";
-                }
             }
-        );
 
-        voiceAudio.addEventListener(
-            "pause",
-            () => {
+            if (playIcon) {
+
+                playIcon.textContent =
+                    "❚❚";
+
+            }
+
+            if (voicePlayButton) {
+
+                voicePlayButton.textContent =
+                    "❚❚";
+
+            }
+
+            if (voiceStatus) {
+
+                voiceStatus.textContent =
+                    "Playing... ♡";
+
+            }
+
+        }
+    );
+
+
+    voiceAudio.addEventListener(
+        "pause",
+        () => {
+
+            if (voicePlayer) {
 
                 voicePlayer.classList.remove(
                     "playing"
                 );
 
-                if (playIcon) {
-
-                    playIcon.textContent =
-                        "▶";
-                }
             }
-        );
 
-        voiceAudio.addEventListener(
-            "timeupdate",
-            () => {
+            if (playIcon) {
 
-                if (!voiceTime) {
-                    return;
-                }
+                playIcon.textContent =
+                    "▶";
 
-                const current =
-                    voiceAudio.currentTime ||
-                    0;
+            }
 
-                const minutes =
-                    Math.floor(
-                        current / 60
-                    );
+            if (voicePlayButton) {
 
-                const seconds =
-                    Math.floor(
-                        current % 60
-                    )
-                    .toString()
-                    .padStart(
-                        2,
-                        "0"
-                    );
+                voicePlayButton.textContent =
+                    "▶";
+
+            }
+
+        }
+    );
+
+
+    voiceAudio.addEventListener(
+        "timeupdate",
+        () => {
+
+            const currentTime =
+                voiceAudio.currentTime;
+
+            const duration =
+                voiceAudio.duration;
+
+            if (voiceTime) {
 
                 voiceTime.textContent =
-                    `${minutes}:${seconds}`;
+                    formatVoiceTime(
+                        currentTime
+                    );
+
             }
-        );
 
-        voiceAudio.addEventListener(
-            "ended",
-            () => {
+            if (
+                voiceProgressBar &&
+                Number.isFinite(duration) &&
+                duration > 0
+            ) {
 
-                voicePlayer.classList.remove(
-                    "playing"
-                );
+                const percentage =
+                    (currentTime / duration) * 100;
 
-                if (playIcon) {
+                voiceProgressBar.style.width =
+                    `${percentage}%`;
 
-                    playIcon.textContent =
-                        "▶";
-                }
             }
-        );
-    }
+
+        }
+    );
+
+
+    voiceAudio.addEventListener(
+        "loadedmetadata",
+        () => {
+
+            if (voiceDuration) {
+
+                voiceDuration.textContent =
+                    formatVoiceTime(
+                        voiceAudio.duration
+                    );
+
+            }
+
+        }
+    );
 
 
     /* =====================================================
-       GOODBYE
-       ===================================================== */
+       AUTOMATICALLY PLAY NEXT RECORDING
+    ===================================================== */
 
-    if (goodbyeButton) {
+    voiceAudio.addEventListener(
+        "ended",
+        () => {
 
-        goodbyeButton.addEventListener(
-            "click",
-            () => {
+            if (currentVoiceIndex <
+                voiceRecordings.length - 1
+            ) {
 
-                if (goodbyeSection) {
+                loadVoiceRecording(
+                    currentVoiceIndex + 1,
+                    true
+                );
 
-                    goodbyeSection.classList.remove(
+            } else {
+
+                /* =========================================
+                   ALL 7 RECORDINGS FINISHED
+                ========================================= */
+
+                if (voicePlayer) {
+
+                    voicePlayer.classList.remove(
+                        "playing"
+                    );
+
+                }
+
+                if (playIcon) {
+
+                    playIcon.textContent =
+                        "▶";
+
+                }
+
+                if (voicePlayButton) {
+
+                    voicePlayButton.textContent =
+                        "▶";
+
+                }
+
+                if (voiceStatus) {
+
+                    voiceStatus.textContent =
+                        "You made it to the end. ♡";
+
+                }
+
+                if (voiceTime) {
+
+                    voiceTime.textContent =
+                        formatVoiceTime(
+                            voiceAudio.duration
+                        );
+
+                }
+
+                if (voiceProgressBar) {
+
+                    voiceProgressBar.style.width =
+                        "100%";
+
+                }
+
+                /*
+                 * Reveal the final button
+                 */
+
+                if (goodbyeButton) {
+
+                    goodbyeButton.classList.remove(
                         "hidden"
                     );
 
-                    setTimeout(
-                        () => {
-
-                            goodbyeSection.scrollIntoView({
-                                behavior: "smooth",
-                                block: "center"
-                            });
-
-                        },
-                        100
-                    );
                 }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       AUDIO ERROR
+    ===================================================== */
+
+    voiceAudio.addEventListener(
+        "error",
+        () => {
+
+            console.error(
+                "Voice audio could not be loaded:",
+                voiceRecordings[currentVoiceIndex]
+            );
+
+            if (playIcon) {
+
+                playIcon.textContent =
+                    "⚠";
+
+            }
+
+            if (voicePlayButton) {
+
+                voicePlayButton.textContent =
+                    "⚠";
+
+            }
+
+            if (voiceStatus) {
+
+                voiceStatus.textContent =
+                    "This recording could not be loaded.";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PREVIOUS RECORDING
+========================================================= */
+
+if (voicePrevious) {
+
+    voicePrevious.addEventListener(
+        "click",
+        () => {
+
+            if (
+                currentVoiceIndex > 0
+            ) {
+
+                loadVoiceRecording(
+                    currentVoiceIndex - 1
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   NEXT RECORDING
+========================================================= */
+
+if (voiceNext) {
+
+    voiceNext.addEventListener(
+        "click",
+        () => {
+
+            if (
+                currentVoiceIndex <
+                voiceRecordings.length - 1
+            ) {
+
+                loadVoiceRecording(
+                    currentVoiceIndex + 1
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CLICK PROGRESS BAR TO SEEK
+========================================================= */
+
+if (
+    voiceProgressTrack &&
+    voiceAudio
+) {
+
+    voiceProgressTrack.addEventListener(
+        "click",
+        event => {
+
+            if (
+                !Number.isFinite(
+                    voiceAudio.duration
+                ) ||
+                voiceAudio.duration <= 0
+            ) {
+                return;
+            }
+
+            const rect =
+                voiceProgressTrack.getBoundingClientRect();
+
+            const clickPosition =
+                event.clientX - rect.left;
+
+            const percentage =
+                Math.max(
+                    0,
+                    Math.min(
+                        1,
+                        clickPosition /
+                        rect.width
+                    )
+                );
+
+            voiceAudio.currentTime =
+                percentage *
+                voiceAudio.duration;
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   INITIAL RECORDING
+========================================================= */
+
+if (voiceAudio) {
+
+    loadVoiceRecording(0);
+
+}
+
+/* =========================================================
+   GOODBYE BUTTON
+========================================================= */
+
+if (goodbyeButton) {
+
+    goodbyeButton.addEventListener(
+        "click",
+        (event) => {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            goodbyeButton.classList.add(
+                "bloom-active"
+            );
+
+            setTimeout(
+                () => {
+
+                    if (goodbyeSection) {
+
+                        goodbyeSection.classList.remove(
+                            "hidden"
+                        );
+
+                        goodbyeSection.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                    }
+
+                    goodbyeButton.classList.remove(
+                        "bloom-active"
+                    );
+
+                },
+                500
+            );
+
+        }
+    );
+
+}
+
+    /* =====================================================
+       DEBUG
+       ===================================================== */
+
+    document
+        .querySelectorAll(
+            ".magic-button, .next-button"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "mouseenter",
+                    () => {
+
+                        console.log(
+                            "MOUSE ENTER:",
+                            button.id ||
+                            button.className
+                        );
+
+                    }
+                );
+
+                button.addEventListener(
+                    "mouseleave",
+                    () => {
+
+                        console.log(
+                            "MOUSE LEAVE:",
+                            button.id ||
+                            button.className
+                        );
+
+                    }
+                );
             }
         );
-    }
-/* =========================================================
-   DEBUG — STOP BUTTON MOVEMENT
-   ========================================================= */
 
-document.querySelectorAll(".magic-button, .next-button").forEach(button => {
-    button.addEventListener("mouseenter", () => {
-        console.log("MOUSE ENTER:", button.id || button.className);
-    });
-
-    button.addEventListener("mouseleave", () => {
-        console.log("MOUSE LEAVE:", button.id || button.className);
-    });
-});
 
     /* =====================================================
        INITIALIZE
        ===================================================== */
+
+    if (roseBouquet) {
+
+        roseBouquet.classList.add(
+            "hidden"
+        );
+
+        roseBouquet.classList.remove(
+            "bloomed"
+        );
+    }
 
     buildLetter();
 
