@@ -114,43 +114,43 @@ const voiceRecordings = [
     {
         file: "assets/audio/recording1.mp3",
         title: "Recording 1",
-        description: "A little something I wanted you to hear."
+        description: "Me greeting you for Christmas >ᴗ<"
     },
 
     {
         file: "assets/audio/recording2.mp3",
         title: "Recording 2",
-        description: "Another little part of this Christmas."
+        description: "Me saying the stuff I wanted to vent out (๑•ᴗ•๑)"
     },
 
     {
         file: "assets/audio/recording3.mp3",
         title: "Recording 3",
-        description: "Take your time listening to this one."
+        description: "Me saying sorry... sincerely this time (｡◕‿◕｡)"
     },
 
     {
         file: "assets/audio/recording4.mp3",
         title: "Recording 4",
-        description: "Just something I wanted to say."
+        description: "Me being thankful for you, really... (If ever you found your man) ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧"
     },
 
     {
         file: "assets/audio/recording5.mp3",
         title: "Recording 5",
-        description: "One more little memory."
+        description: "Me being nervous while saying this (´｡• ᵕ •｡)"
     },
 
     {
         file: "assets/audio/recording6.mp3",
         title: "Recording 6",
-        description: "Almost at the end."
+        description: "Me being ready... or not? To finally face you, even if it's virtual (◕ᴗ◕✿)"
     },
 
     {
         file: "assets/audio/recording7.mp3",
         title: "Recording 7",
-        description: "The last little voice note."
+        description: "Please!!! (˶ᵔ ᵕ ᵔ˶)"
     }
 
 ];
