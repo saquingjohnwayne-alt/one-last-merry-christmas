@@ -4076,38 +4076,249 @@ img {
 
 
 /* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 900px) {
-
-    .goodbye-section::before {
-        left: 2%;
-        font-size: 1.1rem;
-    }
-
-    .goodbye-section::after {
-        right: 2%;
-        font-size: 1.1rem;
-    }
-}
-
+   GOODBYE SECTION — MOBILE CLEANUP
+========================================================= */
 
 @media (max-width: 600px) {
 
+    .goodbye-section {
+        width: 100%;
+        min-height: 100vh;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 40px 16px;
+        box-sizing: border-box;
+
+        overflow: hidden;
+        position: relative;
+    }
+
+
+    /* Keep the decorative stars inside the screen */
+
     .goodbye-section::before,
     .goodbye-section::after {
-        opacity: 0.45;
-        font-size: 0.9rem;
+        position: absolute;
+
+        width: auto;
+        max-width: 30px;
+
+        font-size: 18px;
+        line-height: 1;
+
+        pointer-events: none;
     }
 
-    .goodbye-card::before {
-        left: 18px;
+
+    .goodbye-section::before {
+        left: 8px;
+        top: 18%;
     }
 
+
+    .goodbye-section::after {
+        right: 8px;
+        bottom: 18%;
+    }
+
+
+    /* =====================================================
+       GOODBYE CARD
+    ===================================================== */
+
+    .goodbye-card {
+        width: 100%;
+        max-width: 420px;
+
+        margin: 0 auto;
+
+        padding: 30px 22px 28px;
+
+        box-sizing: border-box;
+
+        text-align: center;
+
+        border-radius: 24px;
+
+        overflow: hidden;
+
+        position: relative;
+
+        transform: none !important;
+    }
+
+
+    /* Small decorative corners */
+
+    .goodbye-card::before,
     .goodbye-card::after {
-        right: 18px;
+        font-size: 16px;
+        pointer-events: none;
     }
+
+
+    /* =====================================================
+       TITLE
+    ===================================================== */
+
+    .goodbye-card h2 {
+        font-size: clamp(24px, 7vw, 32px);
+
+        line-height: 1.2;
+
+        margin: 10px auto 22px;
+
+        max-width: 320px;
+    }
+
+
+    .goodbye-card h2::after {
+        margin-left: 5px;
+    }
+
+
+    /* =====================================================
+       TEXT
+    ===================================================== */
+
+    .goodbye-card p {
+        width: 100%;
+        max-width: 340px;
+
+        margin: 0 auto 15px;
+
+        font-size: 14px;
+        line-height: 1.75;
+
+        text-align: center;
+    }
+
+
+    /* Highlighted letting-go message */
+
+    .goodbye-emphasis {
+        display: block;
+
+        width: fit-content;
+        max-width: 90%;
+
+        margin: 22px auto !important;
+        padding: 10px 14px;
+
+        border-radius: 14px;
+
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+
+        text-align: center;
+    }
+
+
+    /* =====================================================
+       SIGNATURE
+    ===================================================== */
+
+    .final-signature {
+        margin-top: 24px;
+
+        text-align: center;
+
+        font-size: 18px;
+    }
+
+
+    .final-subtitle {
+        max-width: 260px;
+
+        margin: 6px auto 0;
+
+        text-align: center;
+
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+
+    /* =====================================================
+       RETURN TO ENVELOPE BUTTON
+    ===================================================== */
+
+    .return-envelope-button {
+        display: flex;
+
+        width: fit-content;
+        max-width: calc(100% - 30px);
+
+        margin: 24px auto 0;
+
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        padding: 12px 18px;
+
+        font-size: 13px;
+
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   EXTRA SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .goodbye-section {
+        padding: 30px 12px;
+    }
+
+
+    .goodbye-card {
+        max-width: 100%;
+
+        padding: 26px 17px 24px;
+
+        border-radius: 21px;
+    }
+
+
+    .goodbye-card h2 {
+        font-size: 23px;
+    }
+
+
+    .goodbye-card p {
+        max-width: 300px;
+
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+
+    .goodbye-emphasis {
+        max-width: 95%;
+
+        padding: 9px 11px;
+
+        font-size: 12px !important;
+    }
+
+
+    .final-signature {
+        font-size: 17px;
+    }
+
+
+    .final-subtitle {
+        font-size: 11px;
+    }
+
 }
 /* =========================================================
    RETURN LETTER TO ENVELOPE
