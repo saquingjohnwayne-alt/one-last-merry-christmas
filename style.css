@@ -4580,3 +4580,633 @@ img {
         animation: none;
     }
 }
+
+ /* =========================================================
+   FINAL GOODBYE / NOT-GOODBYE SECTION
+   ========================================================= */
+
+#goodbye-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 80px 20px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255, 220, 235, 0.9),
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #fff7fb 0%,
+            #ffeef6 45%,
+            #f9dce9 100%
+        );
+
+    isolation: isolate;
+}
+
+
+/* ---------------------------------------------------------
+   BACKGROUND CHRISTMAS SPARKLES
+   --------------------------------------------------------- */
+
+#goodbye-section::before {
+    content:
+        "✦     ❄     ♡     ✧     ❄     ✦";
+
+    position: absolute;
+    top: 8%;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    letter-spacing: 18px;
+
+    color: rgba(190, 90, 130, 0.35);
+
+    pointer-events: none;
+    z-index: -1;
+
+    animation: goodbyeSparkleTop 5s ease-in-out infinite;
+}
+
+
+#goodbye-section::after {
+    content:
+        "♡     ✧     ❄     ˚     ❄     ✧     ♡";
+
+    position: absolute;
+    bottom: 8%;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    letter-spacing: 15px;
+
+    color: rgba(190, 90, 130, 0.3);
+
+    pointer-events: none;
+    z-index: -1;
+
+    animation: goodbyeSparkleBottom 6s ease-in-out infinite;
+}
+
+
+/* ---------------------------------------------------------
+   EXTRA SIDE DECORATIONS
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-stars {
+    position: absolute;
+
+    top: 16%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+
+    letter-spacing: 8px;
+
+    color: rgba(180, 75, 120, 0.55);
+
+    pointer-events: none;
+
+    animation: goodbyeStarsPulse 3s ease-in-out infinite;
+}
+
+
+/* ---------------------------------------------------------
+   MAIN GOODBYE CARD
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-card {
+
+    position: relative;
+
+    width: min(760px, 100%);
+
+    max-height: none;
+
+    padding: clamp(35px, 6vw, 65px)
+             clamp(25px, 7vw, 75px);
+
+    margin: 40px auto;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(255, 244, 249, 0.94)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 30px 80px rgba(130, 55, 90, 0.18),
+        0 10px 30px rgba(130, 55, 90, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    text-align: center;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    z-index: 2;
+
+    animation: goodbyeCardAppear 1s ease forwards;
+}
+
+
+/* ---------------------------------------------------------
+   CARD TOP DECORATION
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-card::before {
+    content: "✦  ♡  ✦";
+
+    position: absolute;
+
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 1.1rem;
+
+    color: #d889aa;
+
+    letter-spacing: 10px;
+
+    pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   CARD BOTTOM DECORATION
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-card::after {
+    content: "♡  ✧  ♡";
+
+    position: absolute;
+
+    bottom: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 1rem;
+
+    color: #d889aa;
+
+    letter-spacing: 8px;
+
+    pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   SMALL LABEL
+   --------------------------------------------------------- */
+
+#goodbye-section .tiny-label {
+
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    padding: 7px 16px;
+
+    border-radius: 999px;
+
+    background: rgba(240, 166, 194, 0.18);
+
+    border: 1px solid rgba(220, 130, 165, 0.25);
+
+    color: #b85f83;
+
+    font-size: 0.78rem;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------
+   TITLE
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-card h2 {
+
+    position: relative;
+
+    margin: 8px 0 30px;
+
+    color: #8d4565;
+
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+
+    line-height: 1.25;
+
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* Heart underneath title */
+
+#goodbye-section .goodbye-card h2::after {
+
+    content: "♡";
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 1.3rem;
+
+    color: #d77e9f;
+
+    animation: goodbyeHeart 2.5s ease-in-out infinite;
+}
+
+
+/* ---------------------------------------------------------
+   PARAGRAPHS
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-card p {
+
+    margin: 0 auto 20px;
+
+    max-width: 620px;
+
+    color: #664b58;
+
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+
+    line-height: 1.9;
+
+    text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   IMPORTANT EMOTIONAL LINE
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-emphasis {
+
+    margin: 30px auto !important;
+
+    padding: 18px 20px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 224, 237, 0.7),
+            rgba(255, 242, 247, 0.8)
+        );
+
+    border:
+
+        1px solid
+        rgba(216, 137, 170, 0.25);
+
+    color: #a14f73 !important;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(1rem, 2.5vw, 1.2rem) !important;
+
+    font-style: italic;
+
+    box-shadow:
+        0 8px 25px rgba(180, 90, 130, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   SIGNATURE
+   --------------------------------------------------------- */
+
+#goodbye-section .final-signature {
+
+    margin-top: 35px;
+
+    color: #9b5271;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 1.35rem;
+
+    font-style: italic;
+}
+
+
+/* ---------------------------------------------------------
+   SIGNATURE SUBTITLE
+   --------------------------------------------------------- */
+
+#goodbye-section .final-subtitle {
+
+    margin-top: 8px;
+
+    color: #a98997;
+
+    font-size: 0.82rem;
+
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------------
+   FLOATING CHRISTMAS DECOR
+   --------------------------------------------------------- */
+
+#goodbye-section .goodbye-card::marker {
+    display: none;
+}
+
+
+/* ---------------------------------------------------------
+   ANIMATIONS
+   --------------------------------------------------------- */
+
+@keyframes goodbyeCardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes goodbyeSparkleTop {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: translateY(-8px);
+    }
+}
+
+
+@keyframes goodbyeSparkleBottom {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 0.65;
+        transform: translateY(8px);
+    }
+}
+
+
+@keyframes goodbyeStarsPulse {
+
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+
+@keyframes goodbyeHeart {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+
+    50% {
+        transform: scale(1.18);
+        opacity: 1;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+    #goodbye-section {
+
+        min-height: 100svh;
+
+        padding:
+            60px 15px;
+
+        align-items: center;
+    }
+
+
+    #goodbye-section::before {
+
+        top: 5%;
+
+        font-size: 0.9rem;
+
+        letter-spacing: 7px;
+    }
+
+
+    #goodbye-section::after {
+
+        bottom: 5%;
+
+        font-size: 0.85rem;
+
+        letter-spacing: 6px;
+    }
+
+
+    #goodbye-section .goodbye-stars {
+
+        top: 11%;
+
+        font-size: 0.8rem;
+
+        letter-spacing: 4px;
+    }
+
+
+    #goodbye-section .goodbye-card {
+
+        width: 100%;
+
+        padding:
+            42px 22px
+            48px;
+
+        margin: 25px auto;
+
+        border-radius: 24px;
+
+        box-shadow:
+            0 20px 50px
+            rgba(130, 55, 90, 0.16);
+    }
+
+
+    #goodbye-section .goodbye-card h2 {
+
+        font-size: 1.75rem;
+
+        margin-bottom: 25px;
+    }
+
+
+    #goodbye-section .goodbye-card p {
+
+        font-size: 0.94rem;
+
+        line-height: 1.75;
+
+        margin-bottom: 18px;
+    }
+
+
+    #goodbye-section .goodbye-emphasis {
+
+        padding: 15px;
+
+        margin: 25px auto !important;
+
+        font-size: 0.98rem !important;
+    }
+
+
+    #goodbye-section .final-signature {
+
+        margin-top: 30px;
+
+        font-size: 1.2rem;
+    }
+
+
+    #goodbye-section .final-subtitle {
+
+        font-size: 0.75rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   SMALL PHONES
+   --------------------------------------------------------- */
+
+@media (max-width: 380px) {
+
+    #goodbye-section {
+
+        padding: 45px 12px;
+    }
+
+
+    #goodbye-section .goodbye-card {
+
+        padding:
+            38px 18px
+            42px;
+
+        border-radius: 20px;
+    }
+
+
+    #goodbye-section .goodbye-card h2 {
+
+        font-size: 1.55rem;
+    }
+
+
+    #goodbye-section .goodbye-card p {
+
+        font-size: 0.9rem;
+
+        line-height: 1.7;
+    }
+
+
+    #goodbye-section .tiny-label {
+
+        font-size: 0.68rem;
+
+        padding: 6px 12px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #goodbye-section .goodbye-card,
+    #goodbye-section::before,
+    #goodbye-section::after,
+    #goodbye-section .goodbye-stars,
+    #goodbye-section .goodbye-card h2::after {
+
+        animation: none !important;
+    }
+}
